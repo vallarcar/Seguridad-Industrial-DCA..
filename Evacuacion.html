@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOCOLO DE EVACUACIÓN - COMITÉ SISO / GRUPO AURUM</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+       background: #0A2E47;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+ .tarjeta {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 35px 40px;
+  border-radius: 20px;
+  max-width: 1100px; /* más ancho */
+  width: 95%;        /* ocupa más pantalla */
+  text-align: justify;
+  position: relative;
+  max-height: 95vh;  /* evita que sea muy larga */
+  overflow-y: auto;  /* agrega scroll interno si es necesario */
+}
+    .tarjeta h2 {
+      color: #ffffff;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .tarjeta p {
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .imagen-centro {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .imagen-centro img {
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4a500;
+    }
+
+    .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+
+    @media(max-width:768px){
+      .tarjeta { padding: 30px 20px; }
+      .tarjeta h2 { font-size: 1.5rem; }
+      .btn { padding: 6px 14px; font-size: 0.85rem; }
+    }
+     /* Títulos principales */
+    .tarjeta h2 {
+      color: orange;          /* Color naranja */
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Subtítulos */
+    .tarjeta h3, 
+    .tarjeta h4 {
+      color: orange;          /* Color naranja */
+      text-decoration: underline; /* Subrayado */
+      margin-bottom: 15px;
+    }
+   .logo-izq {
+  max-width: 100px;
+  width: 100%;
+  height: auto;
+}
+
+
+  </style>
+</head>
+
+     
+    </div>
+<body class="es-activo">
+
+  <div class="tarjeta">
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+
+    <h2>
+       <img src="img/eva.png" class="logo-izq" alt="Logo">
+     
+      <span class="es">PROTOCOLO DE EVACUACIÓN EN CASO DE EMERGENCIA</span>
+      <span class="en">EMERGENCY EVACUATION PROTOCOL</span>
+    </h2>
+
+    <!-- Español -->
+    <div class="es">
+      <p>Cuando ocurra una contingencia, la alarma dará aviso para iniciar la evacuación. Al escucharla, todo el personal y visitas deben evacuar de forma ordenada, sin correr, gritar ni empujar, manteniendo la calma y ayudando a orientar a quienes lo necesiten. En cada área existe un mapa de evacuación que indica la ruta establecida para llegar al punto de encuentro, el cual debe seguirse en todo momento.</p>
+      <div class="imagen-centro"><img src="img/anexo2.jpg" alt="Mapa de evacuación"></div>
+
+      <p>Todo el personal debe dirigirse directamente al punto de encuentro y seguir las indicaciones de los brigadistas. El brigadista de evacuación, una vez en el punto de reunión, verificará que todas las personas hayan salido del área. Si falta alguien, lo reportará inmediatamente a la brigada de combate contra incendios.</p>
+  
+      <p>El responsable del área debe suspender de inmediato el suministro de energía y gas. La brigada de comunicación (o el mismo responsable de área) evaluará el nivel de riesgo y contactará a los cuerpos de auxilio necesarios, como Bomberos o 911.</p>
+      <div class="imagen-centro"><img src="img/hol.jpg" alt="Cuerpos de auxilio"></div>
+      <div class="imagen-centro"><img src="img/hol1.jpg" alt="Brigadistas"></div>
+
+      <p>Finalmente, desde el punto de encuentro se informará al personal si las labores se suspenden o se reanudan, una vez que el área afectada haya sido evaluada.</p>
+      <div class="imagen-centro"><img src="img/punto.jpg" alt="Punto de encuentro"></div>
+
+      <p>Para mayor información abocarse al Jefe de Brigada de Evacuación.</p>
+     
+    </div>
+
+    <!-- Inglés -->
+    <div class="en">
+      <p>When a contingency occurs, the alarm will signal the start of evacuation. Upon hearing it, all staff and visitors must evacuate in an orderly manner, without running, shouting, or pushing, staying calm and helping guide those who need assistance. Each area has an evacuation map indicating the route to the meeting point, which must be followed at all times.</p>
+      <div class="imagen-centro"><img src="img/anexo2.jpg" alt="Evacuation map"></div>
+
+      <p>All personnel must go directly to the meeting point and follow the instructions of the brigade members. The evacuation brigade member, once at the meeting point, will verify that everyone has left the area. If someone is missing, they will immediately report it to the fire-fighting brigade.</p>
+
+      <p>The area supervisor must immediately suspend the supply of energy and gas. The communication brigade (or the area supervisor) will assess the level of risk and contact the necessary emergency services, such as Firefighters or 911.</p>
+      <div class="imagen-centro"><img src="img/hol.jpg" alt="Cuerpos de auxilio"></div>
+      <div class="imagen-centro"><img src="img/hol1.jpg" alt="Brigadistas"></div>
+
+      <p>Finally, from the meeting point, staff will be informed whether work is suspended or resumed once the affected area has been evaluated.</p>
+      <div class="imagen-centro"><img src="img/punto.jpg" alt="Meeting point"></div>
+
+      <p>For more information, contact the Head of the Evacuation Brigade.</p>
+     
+    </div>
+
+    <a href="index.html" class="btn">
+      <span class="es">Atrás</span>
+      <span class="en">Back</span>
+    </a>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+      }
+    }
+  </script>
+
+</body>
+</html>

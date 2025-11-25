@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREVENCIÓN DE EMERGENCIAS - COMITÉ SISO / GRUPO AURUM</title>
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #0A2E47;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+    .tarjeta {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 35px 40px;
+      border-radius: 20px;
+      max-width: 1100px; /* más ancho */
+      width: 95%;        /* ocupa más pantalla */
+      text-align: justify;
+      position: relative;
+      max-height: 95vh;  /* evita que sea muy larga */
+      overflow-y: auto;  /* agrega scroll interno si es necesario */
+    }
+
+    /* Títulos principales */
+    .tarjeta h2 {
+      color: orange;          /* Color naranja */
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Subtítulos */
+    .tarjeta h3, 
+    .tarjeta h4 {
+      color: orange;          /* Color naranja */
+      text-decoration: underline; /* Subrayado */
+      margin-bottom: 15px;
+    }
+
+    .tarjeta p {
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4a500;
+    }
+
+    .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+
+    @media(max-width:768px){
+      .tarjeta { padding: 30px 20px; }
+      .tarjeta h2 { font-size: 1.5rem; }
+      .btn { padding: 6px 14px; font-size: 0.85rem; }
+    }
+</style>
+
+</head>
+<body class="es-activo">
+
+  <div class="tarjeta">
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+
+    <h2>
+      <span class="es">CÓDIGO DE VESTIMENTA</span>
+      <span class="en">DRESS CODE</span>
+    </h2>
+
+   <div class="es">
+  <p><strong></strong> Requisitos Generales de Vestimenta</p>
+  <p>1. Pantalón largo (jeans sin roturas).</p>
+  <p>2. Camisa o camiseta de manga corta o larga que cubra adecuadamente el torso.</p>
+  <p>3. Zapatos cerrados obligatorios en todo momento.</p>
+  <p>4. Ropa limpia y en buen estado.</p>
+  <p>5. Cabello recogido si es largo.</p>
+  <p>En áreas operativas tomar en cuenta las siguientes restricciones.</p>
+</div>
+
+<div class="en">
+  <p><strong></strong> General Dress Requirements</p>
+  <p>1. Long pants (jeans without tears).</p>
+  <p>2. Short- or long-sleeve shirt or t-shirt that properly covers the torso.</p>
+  <p>3. Closed-toe shoes are mandatory at all times.</p>
+  <p>4. Clean and well-maintained clothing.</p>
+  <p>5. Hair tied back if long.</p>
+  <p>In operational areas, please take the following restrictions into account.</p>
+</div>
+
+<div style="text-align: center;">
+  <img src="img/Horario de clases infantil orgánico morado.png" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+  
+</div>
+
+    <a href="index.html" class="btn">
+      <span class="es">Atrás</span>
+      <span class="en">Back</span>
+    </a>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+      }
+    }
+  </script>
+
+</body>
+</html>

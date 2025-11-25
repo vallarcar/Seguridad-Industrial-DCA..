@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería de Fotos</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0A2E47;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+    .tarjeta {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 35px 40px;
+      border-radius: 20px;
+      max-width: 1100px;
+      width: 95%;
+      text-align: justify;
+      position: relative;
+      max-height: 95vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: orange;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 15px;
+    }
+
+    .galeria img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .tarjeta p {
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4a500;
+    }
+
+    .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+
+    @media(max-width:768px){
+      body {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .tarjeta {
+        padding: 30px 20px;
+      }
+
+      .tarjeta h2 {
+        font-size: 1.5rem;
+      }
+
+      .btn {
+        display: block;
+        margin: 20px auto 0;
+        font-size: 0.85rem;
+        padding: 6px 14px;
+      }
+    }
+  </style>
+</head>
+<body class="es-activo">
+
+  <div class="tarjeta">
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+
+    <h2>
+      <span class="es">GALERÍA DE FOTOS</span>
+      <span class="en">PHOTO GALLERY</span>
+    </h2>
+
+    <div class="galeria">
+      <img src="img/anexo1.jpg" alt="Foto 1">
+     <img src="img/anexo10.jpg" alt="Foto 6">
+      <img src="img/anexo3.jpg" alt="Foto 3">
+      <img src="img/anexo4.jpg" alt="Foto 4">
+      <img src="img/anexo5.jpg" alt="Foto 5">
+      <img src="img/anexo6.jpg" alt="Foto 6">
+      <img src="img/anexo7.jpg" alt="Foto 4">
+      <img src="img/anexo8.jpg" alt="Foto 5">
+      <img src="img/anexo9.jpg" alt="Foto 6">
+      
+    </div>
+
+    <a href="index.html" class="btn">
+      <span class="es">Atrás</span>
+      <span class="en">Back</span>
+    </a>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+      }
+    }
+  </script>
+</body>
+</html>

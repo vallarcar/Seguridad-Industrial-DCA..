@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prevención de Emergencias - Comité SISO / Grupo Aurum</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #0A2E47;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+    .tarjeta {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 35px 40px;
+      border-radius: 20px;
+      max-width: 1100px;
+      width: 95%;
+      text-align: justify;
+      position: relative;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+
+    /* Títulos principales */
+    .tarjeta h2 {
+      color: orange;          /* Color naranja */
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Subtítulos */
+    .tarjeta h3, 
+    .tarjeta h4 {
+      color: orange;          /* Color naranja */
+      text-decoration: underline;
+      margin-bottom: 15px;
+    }
+
+    /* Texto general */
+    .tarjeta p, 
+    .tarjeta li {
+      color: #fff;            /* Todo el texto en blanco */
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* Botón de navegación */
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: #000;            /* Texto del botón en blanco */
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4a500;
+    }
+
+     .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+    @media(max-width:768px){
+      .tarjeta { padding: 30px 20px; }
+      .tarjeta h2 { font-size: 1.5rem; }
+      .btn { padding: 6px 14px; font-size: 0.85rem; }
+    }
+     .logo-izq {
+  max-width: 100px;
+  width: 100%;
+  height: auto;
+}
+
+</style>
+
+</head>
+<body class="es-activo">
+
+  <div class="tarjeta">
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+
+    <h2>
+      <img src="img/auxi.png" class="logo-izq" alt="Logo">
+      <span class="es">BRIGADA DE PRIMEROS AUXILIOS</span>
+      <span class="en">FIRST AID BRIGADE</span>
+    </h2>
+<!-- Español -->
+<div class="es">
+  <p>La Brigada de Primeros Auxilios de Destilería Cerro Azul está altamente capacitada para actuar de manera inmediata en cualquier situación de emergencia dentro de la planta. Su principal función es atender a víctimas, estabilizarlas y brindar la asistencia necesaria mientras llega apoyo especializado.</p>
+
+  <h3>Funciones Principales</h3>
+  <p>1. Brindar atención inmediata a personas lesionadas o con malestar repentino</p>
+  <p>2. Evaluar a la víctima y aplicar técnicas de primeros auxilios según el tipo de lesión (hemorragias, quemaduras, caídas, desmayos, etc.)</p>
+  <p>3. Evitar el agravamiento del estado de la persona mientras llega ayuda profesional</p>
+  <p>4. Activar los protocolos internos y coordinar el traslado a un centro asistencial si es necesario</p>
+
+  <h3>Infraestructura y Recursos Disponibles</h3>
+  <p>1. La planta cuenta con botiquines en cada área, ubicados estratégicamente para garantizar una atención rápida e inmediata tanto a colaboradores como a visitantes</p>
+  <p>2. Existe una Estación de Emergencias, equipada para brindar atención más completa a personas heridas o lesionadas</p>
+  <p>3. En Recepción se dispone de un botiquín móvil, con todos los implementos necesarios para ofrecer primeros auxilios en cualquier área en caso de emergencia</p>
+
+  <h3>Responsabilidades</h3>
+  <p>1. Mantenerse en capacitación constante (RCP, inmovilización, control de hemorragias, atención de quemaduras, etc.)</p>
+  <p>2. Revisar y garantizar que todos los botiquines y equipos médicos estén completos y en óptimas condiciones</p>
+  <p>3. Coordinar con otras brigadas durante una emergencia y apoyar en la atención de lesionados</p>
+  <p>4. Documentar e informar al Jefe de Edificio sobre cualquier atención brindada</p>
+
+  <h3>Indicaciones para VISITAS</h3>
+  <p>1. En caso de malestar, accidente o lesión, las visitas deben acercarse inmediatamente a un brigadista de primeros auxilios para recibir atención y orientación</p>
+  <p>2. Los brigadistas están identificados y capacitados para brindar ayuda rápida y coordinar el apoyo necesario</p>
+
+ 
+</div>
+
+<!-- English -->
+<div class="en">
+  <p>The First Aid Brigade of Destilería Cerro Azul is highly trained to act immediately in any emergency situation within the plant. Its main function is to assist victims, stabilize them, and provide the necessary support until specialized help arrives.</p>
+
+  <h3>Main Functions</h3>
+  <p>1. Provide immediate care to injured persons or those with sudden discomfort</p>
+  <p>2. Assess the victim and apply first aid techniques depending on the type of injury (bleeding, burns, falls, fainting, etc.)</p>
+  <p>3. Prevent the worsening of the person’s condition while waiting for professional help</p>
+  <p>4. Activate internal protocols and coordinate transfer to a medical center if necessary</p>
+
+  <h3>Infrastructure and Available Resources</h3>
+  <p>1. The plant has first aid kits in each area, strategically located to ensure quick and immediate attention for both employees and visitors</p>
+  <p>2. There is an Emergency Station equipped to provide more complete care to injured or affected individuals</p>
+  <p>3. A mobile first aid kit is available at Reception, with all the necessary supplies to provide assistance anywhere in case of emergency</p>
+
+  <h3>Responsibilities</h3>
+  <p>1. Remain in constant training (CPR, immobilization, bleeding control, burn care, etc.)</p>
+  <p>2. Check and ensure that all first aid kits and medical equipment are complete and in optimal condition</p>
+  <p>3. Coordinate with other brigades during an emergency and support in the care of injured persons</p>
+  <p>4. Document and report to the Building Manager any assistance provided</p>
+
+  <h3>Instructions for VISITORS</h3>
+  <p>1. In case of discomfort, accident, or injury, visitors must immediately approach a first aid brigadier to receive care and guidance</p>
+  <p>2. The brigadiers are identified and trained to provide quick assistance and coordinate the necessary support</p>
+</div>
+
+<div style="text-align: center;">
+  <img src="img/pri1.jpg" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+   <img src="img/pri4.jpg" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+   <img src="img/pri2.jpg" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+   <img src="img/pri3.jpg" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+</div>
+
+ <a href="index.html" class="btn">
+      <span class="es">Atrás</span>
+      <span class="en">Back</span>
+     
+      
+    </a>
+
+   
+    </div>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+      }
+    }
+  </script>
+
+</body>

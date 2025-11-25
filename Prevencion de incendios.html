@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prevención de Emergencias - Comité SISO / Grupo Aurum</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #0A2E47;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+    .tarjeta {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 35px 40px;
+      border-radius: 20px;
+      max-width: 1100px; /* más ancho */
+      width: 95%;        /* ocupa más pantalla */
+      text-align: justify;
+      position: relative;
+      max-height: 95vh;  /* evita que sea muy larga */
+      overflow-y: auto;  /* agrega scroll interno si es necesario */
+    }
+
+    /* Títulos principales */
+    .tarjeta h2 {
+      color: orange;          /* Color naranja */
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Subtítulos */
+    .tarjeta h3, 
+    .tarjeta h4 {
+      color: orange;          /* Color naranja */
+      text-decoration: underline; /* Subrayado */
+      margin-bottom: 15px;
+    }
+
+    .tarjeta p {
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: orange;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4a500;
+    }
+
+    .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+
+    @media(max-width:768px){
+      .tarjeta { padding: 30px 20px; }
+      .tarjeta h2 { font-size: 1.5rem; }
+      .btn { padding: 6px 14px; font-size: 0.85rem; }
+    }
+        .logo-izq {
+  max-width: 100px;
+  width: 100%;
+  height: auto;
+}
+</style>
+
+</head>
+<body class="es-activo">
+
+  <div class="tarjeta">
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+
+    <h2>
+      <img src="img/brigadista_blanco.png" class="logo-izq" alt="Logo">
+      <span class="es">Brigada de Prevención de Incendios</span>
+      <span class="en">Fire Prevention Brigade </span>
+    </h2>
+
+    <!-- Español -->
+    <div class="es">
+      <p>La Brigada de Prevención de Incendios de la Destilería Cerro Azul tiene como misión evitar riesgos, reducir daños y actuar de forma inmediata ante un conato de incendio dentro de la planta. La destilería cuenta con extintores de CO₂ y PQS, ubicados estratégicamente y con mantenimiento constante para garantizar su funcionamiento.</p>
+      
+      <H3>Funciones principales:</H3>
+      <p>1. Vigilar que no existan sobrecargas eléctricas ni acumulación de materiales inflamables.</p>
+      <p>2. Asegurar que los extintores y equipos contra incendios estén visibles, accesibles y libres de obstrucciones.</p>
+      <p>3. Conocer y aplicar el uso adecuado de los extintores según el tipo de fuego.</p>
+      <p>4. Las funciones de la brigada finalizan cuando arriban los Bomberos o cuando el incendio está totalmente controlado.</p>
+
+      <h3>Responsabilidades antes de una emergencia:</H3>
+      <p>1. Identificar los riesgos de cada área de la destilería.</p>
+      <p>2. Supervisar las zonas con mayor probabilidad de incendio, especialmente instalaciones eléctricas.</p>
+      <p>3. Recibir capacitación continua en prevención y combate de incendios.</p>
+
+     <H3>Durante una emergencia:</H3>>
+      <p>1. Combatir el incendio utilizando las técnicas aprendidas.</p>
+      <p>2. Coordinarse con otras brigadas y apoyar en el rescate de lesionados.</p>
+      <p>3. Reportar al Cordinador de Brigadas sobre las acciones realizadas y las pendientes.</p>
+      <p>4. Pedir apoyo al Cuerpo de Bomberos si la situación supera la capacidad de respuesta.</p>
+
+       <H3>Indicaciones para visitas:</H3>
+      <p>1. En caso de emergencia o conato de incendio, las visitas deben dirigirse inmediatamente a un brigadista para recibir instrucciones.</p>
+      <p>2. Los brigadistas están identificados y capacitados para guiarlos hacia zonas seguras y supervisar su evacuación.</p>
+    </div>
+
+    <!-- English -->
+    <div class="en">
+      <p>The Fire Prevention Brigade of Cerro Azul Distillery is tasked with preventing risks, minimizing damages, and acting immediately in case of a fire outbreak inside the plant. The distillery is equipped with CO₂ and dry chemical extinguishers (PQS), strategically located and regularly maintained to ensure proper operation.</p>
+      
+      <H3>Main Functions:</H3>
+      <p>1. Monitor to prevent electrical overloads and accumulation of flammable materials.</p>
+      <p>2. Ensure that extinguishers and firefighting equipment are visible, accessible, and free of obstructions.</p>
+      <p>3. Know and apply the proper use of extinguishers according to the type of fire.</p>
+      <p>4. The brigade’s duties end when the Fire Department arrives or when the fire is fully controlled.</p>
+
+      <h3>Responsibilities Before an Emergency:</h3>
+      <p>1. Identify risks in each area of the distillery.</p>
+      <p>2. Supervise areas with higher probability of fire, especially electrical installations.</p>
+      <p>3. Receive continuous training in fire prevention and firefighting.</p>
+
+      <h3>During an Emergency:</H3>
+      <p>1. Fight the fire using the techniques learned.</p>
+      <p>2. Coordinate with other brigades and assist in rescuing injured persons.</p>
+      <p>3. Report to the Brigade Coordinator on the actions carried out and those still pending.</p>
+      <p>4. Ask for support from the Fire Department if the situation exceeds response capacity.</p>
+
+      <h3>Instructions for Visitors:</h3>
+      <p>1. In case of an emergency or fire outbreak, visitors must immediately approach a brigadier to receive instructions.</p>
+      <p>2. Brigadiers are identified and trained to guide them to safe areas and supervise their evacuation.</p>
+    </div>
+<div style="text-align: center;">
+  <img src="img/extentintor.webp" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+   <img src="img/pasos.png" alt="Ejemplo vestimenta 1" style="width: 250px; border-radius: 10px;">
+</div>
+    <a href="index.html" class="btn">
+      <span class="es">Atrás</span>
+      <span class="en">Back</span>
+    </a>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+      }
+    }
+  </script>
+
+</body>
+</html>

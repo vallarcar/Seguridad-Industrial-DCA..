@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de QR desde link</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--accent:#0b72ef}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);display:flex;align-items:center;justify-content:center;height:100vh;padding:20px}
+    .card{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 6px 20px rgba(10,10,30,0.08);max-width:460px;width:100%}
+    h1{font-size:18px;margin-bottom:8px}
+    p.note{margin:0 0 14px 0;color:#555;font-size:13px}
+    .row{display:flex;gap:8px}
+    input[type="url"]{flex:1;padding:10px 12px;border:1px solid #e0e6f0;border-radius:8px;font-size:14px}
+    button{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .result{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+    .qr-box{width:220px;height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#f7f9ff);padding:12px;border-radius:12px}
+    img#qrImg{max-width:100%;height:auto;display:block}
+    .links{display:flex;gap:8px}
+    a.download{display:inline-block;padding:8px 10px;border-radius:8px;background:#eee;color:#111;text-decoration:none;font-weight:600}
+    label.small{display:block;margin-top:10px;font-size:13px;color:#444}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>Generador de QR desde link</h1>
+    <p class="note">Introduce una URL (ej. https://ejemplo.com) y presiona <strong>Generar QR</strong>. Puedes descargar la imagen PNG.</p>
+
+    <div class="row">
+      <input id="urlInput" type="url" placeholder="https://tusitio.com" value="" />
+      <button id="genBtn">Generar QR</button>
+    </div>
+
+    <label class="small">Tamaño:</label>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <select id="sizeSelect" style="padding:8px;border-radius:8px;border:1px solid #e0e6f0">
+        <option value="200">200 x 200</option>
+        <option value="300" selected>300 x 300</option>
+        <option value="400">400 x 400</option>
+        <option value="600">600 x 600</option>
+      </select>
+      <select id="marginSelect" style="padding:8px;border-radius:8px;border:1px solid #e0e6f0">
+        <option value="1">Margen 1</option>
+        <option value="2" selected>Margen 2</option>
+        <option value="4">Margen 4</option>
+      </select>
+    </div>
+
+    <div class="result" id="result" aria-live="polite" style="display:none">
+      <div class="qr-box" id="qrBox">
+        <!-- imagen QR aparecerá aquí -->
+        <img id="qrImg" alt="Código QR del enlace" />
+      </div>
+      <div class="links">
+        <a id="downloadLink" class="download" download="qr.png">Descargar PNG</a>
+        <button id="copyBtn" style="padding:8px 10px;border-radius:8px;border:1px solid #e0e6f0;background:#fff;cursor:pointer">Copiar enlace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Biblioteca JS (qrcode) mediante CDN - permite toDataURL en el navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script>
+    const urlInput = document.getElementById('urlInput');
+    const genBtn = document.getElementById('genBtn');
+    const qrImg = document.getElementById('qrImg');
+    const result = document.getElementById('result');
+    const downloadLink = document.getElementById('downloadLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const sizeSelect = document.getElementById('sizeSelect');
+    const marginSelect = document.getElementById('marginSelect');
+
+    function isValidURL(url) {
+      try {
+        // new URL(...) lanzará si no es válida
+        new URL(url);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    
+     async function generarQR() {
+      const url = urlInput.value.trim();
+      if (!url) {
+        alert('Introduce una URL.');
+        return;
+      }
+      if (!isValidURL(url)) {
+        alert('La URL no es válida. Asegúrate de incluir "http://" o "https://".');
+        return;
+      }
+
+      genBtn.disabled = true;
+      genBtn.textContent = 'Generando...';
+
+      const size = parseInt(sizeSelect.value, 10) || 300;
+      const margin = parseInt(marginSelect.value, 10) || 2;
+
+      try {
+        // usa la función toDataURL para obtener PNG en base64
+        const dataUrl = await QRCode.toDataURL(url, {
+          errorCorrectionLevel: 'H',
+          type: 'image/png',
+          width: size,
+          margin: margin,
+          color: {
+            dark: '#000000',
+            light: '#ffffff'
+          }
+        });
+
+        qrImg.src = dataUrl;
+        downloadLink.href = dataUrl;
+        result.style.display = 'flex';
+      } catch (err) {
+        console.error(err);
+        alert('Ocurrió un error generando el QR.');
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = 'Generar QR';
+      }
+    }
+
+    genBtn.addEventListener('click', generarQR);
+
+    // generar al presionar Enter en el campo
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') generarQR();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = '¡Copiado!';
+        setTimeout(() => copyBtn.textContent = 'Copiar enlace', 1200);
+      } catch {
+        alert('No se pudo copiar. Selecciona y copia manualmente.');
+      }
+    });
+
+    // ejemplo rápido (opcional): coloca una URL de ejemplo
+    // urlInput.value = 'https://example.com';
+  </script>
+</body>
+</html>

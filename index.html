@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGURIDAD INDUSTRIAL DESTILERÍA CERRO AZUL</title>
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      line-height: 1.6;
+    }
+
+    .es, .en { display: none; }
+    body.es-activo .es { display: block; }
+    body.en-activo .en { display: block; }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 20px 20px;
+      background: url('img/tanques.png') no-repeat center center/cover;
+      color: white;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .logos {
+      position: relative;
+      z-index: 2;
+      min-height: 100px;
+    }
+
+    .logo-izq, .logo-der {
+      width: 70px;
+      position: absolute;
+      top: 0;
+    }
+
+    .logo-izq { left: 10px; }
+    .logo-der { right: 10px; }
+
+    .logo-centro {
+      width: 120px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+    }
+
+    @media screen and (min-width: 600px) {
+      .logo-izq, .logo-der { width: 80px; }
+      .logo-centro { width: 140px; }
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 1.5rem;
+      margin-top: 80px;
+      margin-bottom: 20px;
+    }
+
+    @media screen and (min-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+        margin-top: 90px;
+      }
+    }
+
+    .selector-idioma {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 3;
+    }
+
+    .selector-idioma button {
+      background: #ffffffcc;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .selector-idioma button:hover {
+      background: #ddd;
+    }
+
+    .tarjeta {
+      background: orange;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: rgb(25, 4, 87);
+      font-weight: bold;
+      border-top: 5px solid black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 180px;
+      height: 80px;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(20, 9, 139, 0.3);
+    }
+
+    .tarjetas.fila {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .contenedor-video {
+      text-align: center;
+      margin: 20px auto;
+      max-width: 840px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      padding: 0 20px;
+    }
+
+    .contenedor-video video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    @media screen and (max-width: 768px) {
+      .tarjetas.fila {
+        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .tarjeta {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body class="es-activo">
+
+  <header>
+    <div class="logos">
+      <img src="img/logo.png" class="logo-izq" alt="Logo">
+      <img src="img/logo2.png" class="logo-centro" alt="Logo Centro">
+    </div>
+
+    <h1>
+      <span class="es">SEGURIDAD INDUSTRIAL DESTILERÍA CERRO AZUL</span>
+      <span class="en">INDUSTRIAL SAFETY – CERRO AZUL DISTILLERY</span>
+    </h1>
+
+    <div class="selector-idioma">
+      <button onclick="cambiarIdioma()" id="boton-idioma">English</button>
+    </div>
+  </header>
+
+  <main class="tarjetas fila">
+    <a href="protocolo de ingreso.html" class="tarjeta">
+      <span class="es">Protocolo de Ingreso</span>
+      <span class="en">Entrance Protocol</span>
+    </a>
+
+    <a href="codigodevesti.html" class="tarjeta">
+      <span class="es">Código de Vestimenta</span>
+      <span class="en">Dress Code</span>
+    </a>
+
+    <a href="restricciones.html" class="tarjeta">
+      <span class="es">Restricciones</span>
+      <span class="en">Restrictions</span>
+    </a>
+
+    <a href="Prevencion de incendios.html" class="tarjeta">
+      <span class="es">Prevención de Incendios</span>
+      <span class="en">Fire Prevention</span>
+    </a>
+
+    <a href="primerosauxi.html" class="tarjeta">
+      <span class="es">Primeros Auxilios</span>
+      <span class="en">First Aid</span>
+    </a>
+
+    <a href="Evacuacion.html" class="tarjeta">
+      <span class="es">Evacuación</span>
+      <span class="en">Evacuation</span>
+    </a>
+
+    <a href="anexos.html" class="tarjeta">
+      <span class="es">Anexos</span>
+      <span class="en">Annexes</span>
+    </a>
+  </main>
+
+  <!-- VIDEO QUE CAMBIA SEGÚN EL IDIOMA -->
+  <div class="contenedor-video">
+    <video id="videoPrincipal" controls>
+      <source id="videoFuente" src="español.mp4" type="video/mp4">
+      <span class="es">Tu navegador no soporta el video.</span>
+      <span class="en">Your browser doesn't support video playback.</span>
+    </video>
+  </div>
+
+  <script>
+    function cambiarIdioma() {
+      const body = document.body;
+      const boton = document.getElementById("boton-idioma");
+      const video = document.getElementById("videoPrincipal");
+      const fuente = document.getElementById("videoFuente");
+
+      if (body.classList.contains("es-activo")) {
+        body.classList.remove("es-activo");
+        body.classList.add("en-activo");
+        boton.textContent = "Español";
+
+        // Cambiar video a inglés
+        fuente.src = "ingles.mp4";  
+        video.load();
+      } else {
+        body.classList.remove("en-activo");
+        body.classList.add("es-activo");
+        boton.textContent = "English";
+
+        // Cambiar video a español
+        fuente.src = "español.mp4";    
+        video.load();
+      }
+    }
+  </script>
+
+</body>
+</html>
